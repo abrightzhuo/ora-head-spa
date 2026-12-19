@@ -644,28 +644,26 @@ export default function AboutPage({ simple = false }: { simple?: boolean } = {})
 
       <section className="about-page__hero">
         <img src="/images/about/story-hero-autumn.jpg" alt="" />
-        {simple && (
-          <button
-            type="button"
-            className="about-page__hero-video"
-            onClick={openVideo}
-            aria-label="Play 2026 TouDaoTang brand film in fullscreen with sound"
-          >
-            <video
-              src="/videos/toudaotang-2026.mp4"
-              poster="/images/toudaotang-poster.jpg"
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              aria-hidden="true"
-            />
-            <span className="about-page__hero-video-play">
-              <Play size={22} fill="currentColor" />
-            </span>
-          </button>
-        )}
+        <button
+          type="button"
+          className="about-page__hero-video"
+          onClick={openVideo}
+          aria-label="Play 2026 TouDaoTang brand film in fullscreen with sound"
+        >
+          <video
+            src="/videos/toudaotang-2026.mp4"
+            poster="/images/toudaotang-poster.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+          />
+          <span className="about-page__hero-video-play">
+            <Play size={22} fill="currentColor" />
+          </span>
+        </button>
         <div className="about-page__hero-inner">
           <p className="eyebrow eyebrow--light">{t.hero.eyebrow}</p>
           <h1>
@@ -735,40 +733,38 @@ export default function AboutPage({ simple = false }: { simple?: boolean } = {})
         </section>
       )}
 
-      {simple && (
-        <div
-          ref={videoModalRef}
-          className={`about-video-modal ${videoOpen ? 'is-open' : ''}`}
-          role="dialog"
-          aria-modal="true"
-          aria-label="2026 TouDaoTang brand film"
-          aria-hidden={!videoOpen}
-          onClick={(event) => {
-            if (event.target === event.currentTarget) closeVideo()
-          }}
+      <div
+        ref={videoModalRef}
+        className={`about-video-modal ${videoOpen ? 'is-open' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="2026 TouDaoTang brand film"
+        aria-hidden={!videoOpen}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) closeVideo()
+        }}
+      >
+        <button
+          type="button"
+          className="about-video-modal__close"
+          onClick={closeVideo}
+          aria-label="Close video"
         >
-          <button
-            type="button"
-            className="about-video-modal__close"
-            onClick={closeVideo}
-            aria-label="Close video"
-          >
-            <X size={22} />
-          </button>
-          {videoOpen && (
-            <video
-              ref={videoPlayerRef}
-              className="about-video-modal__player"
-              src="/videos/toudaotang-2026-hq.mp4"
-              poster="/images/toudaotang-poster.jpg"
-              controls
-              autoPlay
-              playsInline
-              onClick={(event) => event.stopPropagation()}
-            />
-          )}
-        </div>
-      )}
+          <X size={22} />
+        </button>
+        {videoOpen && (
+          <video
+            ref={videoPlayerRef}
+            className="about-video-modal__player"
+            src="/videos/toudaotang-2026-hq.mp4"
+            poster="/images/toudaotang-poster.jpg"
+            controls
+            autoPlay
+            playsInline
+            onClick={(event) => event.stopPropagation()}
+          />
+        )}
+      </div>
 
       <Footer simple={simple} />
     </main>
