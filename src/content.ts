@@ -230,7 +230,7 @@ export const baseCopy: Record<'zh' | 'en', Copy> = {
       title: 'Relax. Refresh. Renew.',
       italic: 'Breathe at the roots\nand find yourself again',
       description:
-        'A quiet pause in a busy day. At ORA Toucheer Head Spa, take a moment to close your eyes, let your shoulders drop, and leave the rush of the day at the door. With gentle botanical scalp care, and a quiet space to rest, you can take a breath and let the tension of the day ease.',
+        'A quiet pause in a busy day. At ORA Toucheer (TouDaoTang) Head Spa, take a moment to close your eyes, let your shoulders drop, and leave the rush of the day at the door. With gentle botanical scalp care, and a quiet space to rest, you can take a breath and let the tension of the day ease.',
       explore: 'Explore rituals',
       note: 'NOURISH · RESTORE · RENEW',
     },
