@@ -8554,8 +8554,26 @@ body.about-video-open {
 }
 
 @media (max-width: 767px) {
+  .about-page__hero {
+    height: auto;
+    min-height: min(88vh, 760px);
+    align-items: start;
+    padding-bottom: 24px;
+  }
+
+  .about-page__hero-inner {
+    grid-row: 1;
+  }
+
   .about-page__hero-video {
-    display: none;
+    position: relative;
+    grid-row: 2;
+    right: auto;
+    bottom: auto;
+    width: calc(100% - 40px);
+    margin: 28px auto 0;
+    aspect-ratio: 16 / 9;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
   }
 }
 
