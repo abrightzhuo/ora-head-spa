@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowUpRight, Play, X } from 'lucide-react'
 import { Footer } from '../components/FooterMobile'
 import { GeoPrefix } from '../components/GeoPrefix'
 import { Header, SimpleHeader } from '../components/Header'
@@ -581,6 +581,42 @@ export default function AboutPage({ simple = false }: { simple?: boolean } = {})
   const locale = useSiteStore((state) => state.locale)
   const t = aboutCopy[locale]
   const bookHref = `${localeHomePath(locale, siteHomePath())}#booking`
+  const [videoOpen, setVideoOpen] = useState(false)
+  const videoModalRef = useRef<HTMLDivElement>(null)
+  const videoPlayerRef = useRef<HTMLVideoElement>(null)
+
+  const closeVideo = () => {
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => {})
+    setVideoOpen(false)
+  }
+
+  const openVideo = () => {
+    setVideoOpen(true)
+    const modal = videoModalRef.current
+    if (modal && typeof modal.requestFullscreen === 'function') {
+      void modal.requestFullscreen().catch(() => {})
+    }
+  }
+
+  useEffect(() => {
+    if (!videoOpen) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeVideo()
+    }
+    const onFullscreenChange = () => {
+      if (!document.fullscreenElement) setVideoOpen(false)
+    }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('fullscreenchange', onFullscreenChange)
+    document.body.classList.add('about-video-open')
+    const player = videoPlayerRef.current
+    if (player) void player.play().catch(() => {})
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('fullscreenchange', onFullscreenChange)
+      document.body.classList.remove('about-video-open')
+    }
+  }, [videoOpen])
 
   useEffect(() => {
     const revealObserver = new IntersectionObserver(
@@ -609,17 +645,26 @@ export default function AboutPage({ simple = false }: { simple?: boolean } = {})
       <section className="about-page__hero">
         <img src="/images/about/story-hero-autumn.jpg" alt="" />
         {simple && (
-          <video
+          <button
+            type="button"
             className="about-page__hero-video"
-            src="/videos/toudaotang-2026.mp4"
-            poster="/images/toudaotang-poster.jpg"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-label="2026 TouDaoTang brand film"
-          />
+            onClick={openVideo}
+            aria-label="Play 2026 TouDaoTang brand film in fullscreen with sound"
+          >
+            <video
+              src="/videos/toudaotang-2026.mp4"
+              poster="/images/toudaotang-poster.jpg"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-hidden="true"
+            />
+            <span className="about-page__hero-video-play">
+              <Play size={22} fill="currentColor" />
+            </span>
+          </button>
         )}
         <div className="about-page__hero-inner">
           <p className="eyebrow eyebrow--light">{t.hero.eyebrow}</p>
@@ -688,6 +733,41 @@ export default function AboutPage({ simple = false }: { simple?: boolean } = {})
             />
           </div>
         </section>
+      )}
+
+      {simple && (
+        <div
+          ref={videoModalRef}
+          className={`about-video-modal ${videoOpen ? 'is-open' : ''}`}
+          role="dialog"
+          aria-modal="true"
+          aria-label="2026 TouDaoTang brand film"
+          aria-hidden={!videoOpen}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) closeVideo()
+          }}
+        >
+          <button
+            type="button"
+            className="about-video-modal__close"
+            onClick={closeVideo}
+            aria-label="Close video"
+          >
+            <X size={22} />
+          </button>
+          {videoOpen && (
+            <video
+              ref={videoPlayerRef}
+              className="about-video-modal__player"
+              src="/videos/toudaotang-2026-hq.mp4"
+              poster="/images/toudaotang-poster.jpg"
+              controls
+              autoPlay
+              playsInline
+              onClick={(event) => event.stopPropagation()}
+            />
+          )}
+        </div>
       )}
 
       <Footer simple={simple} />
