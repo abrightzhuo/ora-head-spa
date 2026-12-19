@@ -2649,10 +2649,14 @@ h2 {
 @media (max-width: 767px) {
 
   .hero {
-    height: min(680px, calc(100svh - 64px));
-    min-height: 0;
+    /* 内容比视口高时允许增高，避免顶部文字被 overflow:hidden 裁切；
+       flex 布局让内容区在任何高度下都填满 Hero，保持底部对齐 */
+    height: auto;
+    min-height: min(680px, calc(100svh - 64px));
     margin-top: 64px;
     border-radius: 0 0 24px 24px;
+    display: flex;
+    flex-direction: column;
   }
 
   .hero__image {
@@ -2672,8 +2676,11 @@ h2 {
 
   .hero__content {
     width: calc(100% - 56px);
+    height: auto;
+    flex: 1;
     justify-content: flex-end;
-    padding: 0 0 72px;
+    /* 顶部留白，避免文字贴着固定页头 */
+    padding: 16px 0 72px;
   }
 
   .hero__eyebrow {
@@ -8407,7 +8414,9 @@ html[data-coming-soon='true'] .hero {
 
 @media (max-width: 767px) {
   html[data-coming-soon='true'] .hero {
-    height: calc(100svh - 64px);
+    /* 覆盖非移动端规则里的 height:100svh */
+    height: auto;
+    min-height: calc(100svh - 64px);
     border-radius: 0;
   }
 }
