@@ -608,6 +608,19 @@ export default function AboutPage({ simple = false }: { simple?: boolean } = {})
 
       <section className="about-page__hero">
         <img src="/images/about/story-hero-autumn.jpg" alt="" />
+        {simple && (
+          <video
+            className="about-page__hero-video"
+            src="/videos/toudaotang-2026.mp4"
+            poster="/images/toudaotang-poster.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-label="2026 TouDaoTang brand film"
+          />
+        )}
         <div className="about-page__hero-inner">
           <p className="eyebrow eyebrow--light">{t.hero.eyebrow}</p>
           <h1>
