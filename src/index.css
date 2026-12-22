@@ -35,7 +35,8 @@ body {
   overflow-x: hidden;
 }
 
-body.auth-modal-open {
+body.auth-modal-open,
+body.waitlist-modal-open {
   overflow: hidden;
 }
 
@@ -79,7 +80,8 @@ body.auth-modal-open {
   font-size: 9px;
 }
 
-.customer-auth-backdrop {
+.customer-auth-backdrop,
+.waitlist-dialog-backdrop {
   position: fixed;
   z-index: 2000;
   inset: 0;
@@ -87,6 +89,10 @@ body.auth-modal-open {
   place-items: center;
   padding: 20px;
   background: rgba(37, 32, 25, 0.54);
+}
+
+.waitlist-dialog-backdrop {
+  z-index: 2100;
 }
 
 .customer-auth-modal {
@@ -266,6 +272,90 @@ body.auth-modal-open {
   font-weight: 650;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.waitlist-dialog {
+  position: relative;
+  width: min(440px, 100%);
+  max-height: calc(100svh - 40px);
+  overflow-y: auto;
+  padding: 38px 34px 32px;
+  border: 1px solid #ded5c8;
+  border-radius: 8px;
+  background: var(--ivory);
+  box-shadow: 0 24px 70px rgba(54, 39, 20, 0.22);
+  text-align: center;
+}
+
+.waitlist-dialog__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+}
+
+.waitlist-dialog__icon {
+  width: 58px;
+  height: 58px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  border-radius: 50%;
+}
+
+.waitlist-dialog__icon.is-success {
+  color: #455238;
+  background: #eef0e4;
+}
+
+.waitlist-dialog__icon.is-error {
+  color: #9b3b32;
+  background: #f6e7e3;
+}
+
+.waitlist-dialog h2 {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.waitlist-dialog p {
+  margin: 0 0 26px;
+  color: rgba(37, 32, 25, 0.7);
+  font-size: 14px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.waitlist-dialog__action {
+  min-height: 46px;
+  padding: 0 30px;
+  border: 1px solid var(--gold-dark);
+  border-radius: 4px;
+  color: #fff;
+  background: var(--gold-dark);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.waitlist-dialog__action:hover {
+  filter: brightness(1.08);
 }
 
 .customer-account-page {
@@ -515,6 +605,10 @@ body.auth-modal-open {
 
   .customer-auth-modal {
     padding: 28px 20px;
+  }
+
+  .waitlist-dialog {
+    padding: 34px 22px 26px;
   }
 
   .customer-auth-row {
@@ -1041,6 +1135,24 @@ h2 {
   font-weight: 400;
   letter-spacing: 0.04em;
   line-height: 1.1;
+}
+
+.hero__coming-soon-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.hero__waitlist-button {
+  min-width: 190px;
+}
+
+.hero__waitlist-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+  transform: none;
+  box-shadow: none;
 }
 
 .hero__address {
@@ -2711,6 +2823,16 @@ h2 {
   }
 
   .hero__actions .button {
+    min-height: 46px;
+    padding-inline: 20px;
+    font-size: 10px;
+  }
+
+  .hero__coming-soon-block {
+    gap: 18px;
+  }
+
+  .hero__waitlist-button {
     min-height: 46px;
     padding-inline: 20px;
     font-size: 10px;

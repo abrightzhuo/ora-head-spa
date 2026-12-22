@@ -1,8 +1,10 @@
 import { ArrowDown, Asterisk, Droplets, Flower2, MapPin, ScanFace, Wind } from 'lucide-react'
 import { images, storeAddress, storeAddressMapUrl } from '../content'
+import { useWaitlist } from '../contexts/waitlist'
 import { isComingSoon } from '../lib/comingSoon'
 import { copy } from '../localizedContent'
 import { useSiteStore } from '../store/useSiteStore'
+import { waitlistCopy } from '../waitlistCopy'
 
 const valueIcons = [Flower2, ScanFace, Wind, Droplets]
 
@@ -10,6 +12,8 @@ export function Hero() {
   const locale = useSiteStore((state) => state.locale)
   const t = copy[locale].hero
   const comingSoon = isComingSoon()
+  const { busy: waitlistBusy, startWaitlist } = useWaitlist()
+  const waitlist = waitlistCopy[locale]
 
   return (
     <section className="hero" id="home" aria-labelledby="hero-title">
@@ -28,7 +32,17 @@ export function Hero() {
         </h1>
         <p className="hero__description reveal-up delay-2">{t.description}</p>
         {comingSoon ? (
-          <p className="hero__coming-soon reveal-up delay-3">Coming soon</p>
+          <div className="hero__coming-soon-block reveal-up delay-3">
+            <p className="hero__coming-soon">Coming soon</p>
+            <button
+              className="button button--gold hero__waitlist-button"
+              type="button"
+              disabled={waitlistBusy}
+              onClick={startWaitlist}
+            >
+              {waitlistBusy ? waitlist.adding : waitlist.button}
+            </button>
+          </div>
         ) : (
           <div className="hero__actions reveal-up delay-3">
             <a

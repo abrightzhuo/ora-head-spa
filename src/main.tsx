@@ -5,6 +5,7 @@ import { App as CapacitorApp } from '@capacitor/app'
 import { StatusBar, Style } from '@capacitor/status-bar'
 import App from './App'
 import { CustomerAuthProvider } from './contexts/CustomerAuthContext'
+import { WaitlistProvider } from './contexts/WaitlistContext'
 import './index.css'
 import './forum.css'
 
@@ -33,7 +34,9 @@ if (Capacitor.isNativePlatform()) {
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <CustomerAuthProvider>
-      <App />
+      <WaitlistProvider>
+        <App />
+      </WaitlistProvider>
     </CustomerAuthProvider>
   </StrictMode>,
 )

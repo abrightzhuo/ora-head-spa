@@ -10,6 +10,7 @@ import type { Session } from '@supabase/supabase-js'
 import { LockKeyhole, Mail, Phone, UserRound, X } from 'lucide-react'
 import { customerCopy } from '../customerCopy'
 import { supabase, type Membership } from '../lib/supabase'
+import { waitlistRedirectUrl } from '../lib/waitlist'
 import { useSiteStore } from '../store/useSiteStore'
 import {
   CustomerAuthContext,
@@ -156,7 +157,7 @@ function CustomerAuthModal({
       type: 'signup',
       email: email.trim(),
       options: {
-        emailRedirectTo: `${window.location.origin}/account?lang=${locale}`,
+        emailRedirectTo: waitlistRedirectUrl(locale),
       },
     })
     setBusy(false)
@@ -215,7 +216,7 @@ function CustomerAuthModal({
       email: email.trim(),
       password,
       options: {
-        emailRedirectTo: `${window.location.origin}/account?lang=${locale}`,
+        emailRedirectTo: waitlistRedirectUrl(locale),
         data: {
           account_type: 'customer',
           full_name: name.trim(),
