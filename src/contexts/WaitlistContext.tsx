@@ -6,8 +6,8 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import type { Session } from '@supabase/supabase-js'
 import { AlertCircle, CheckCircle2, X } from 'lucide-react'
+import { supabase } from '../lib/supabase'
 import {
   clearWaitlistQuery,
   hasWaitlistQuery,
@@ -32,37 +32,30 @@ export function WaitlistProvider({ children }: { children: ReactNode }) {
   const intentSubmittedRef = useRef(false)
   const intentAuthOpenedRef = useRef(false)
 
-  const submitWaitlist = useCallback(
-    async (currentSession: Session) => {
-      if (submittingRef.current) return
-      submittingRef.current = true
-      setJoining(true)
-      try {
-        const response = await fetch('/api/waitlist', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${currentSession.access_token}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ locale }),
-        })
-        const result = (await response.json().catch(() => null)) as {
-          waitlist?: { email?: string }
-        } | null
-        if (!response.ok || !result?.waitlist?.email) {
-          throw new Error('waitlist_failed')
-        }
-        clearWaitlistQuery()
-        setNotice({ kind: 'success', email: result.waitlist.email })
-      } catch {
-        setNotice({ kind: 'error' })
-      } finally {
-        submittingRef.current = false
-        setJoining(false)
+  const submitWaitlist = useCallback(async () => {
+    if (submittingRef.current) return
+    submittingRef.current = true
+    setJoining(true)
+    try {
+      if (!supabase) throw new Error('waitlist_unavailable')
+      const { data, error } = await supabase.rpc('join_waitlist', {
+        p_locale: locale,
+      })
+      const joined = (Array.isArray(data) ? data[0] : data) as {
+        joined_email?: string
+      } | null
+      if (error || !joined?.joined_email) {
+        throw new Error('waitlist_failed')
       }
-    },
-    [locale],
-  )
+      clearWaitlistQuery()
+      setNotice({ kind: 'success', email: joined.joined_email })
+    } catch {
+      setNotice({ kind: 'error' })
+    } finally {
+      submittingRef.current = false
+      setJoining(false)
+    }
+  }, [locale])
 
   useEffect(() => {
     if (loading) return
@@ -74,7 +67,7 @@ export function WaitlistProvider({ children }: { children: ReactNode }) {
     if (session && user) {
       if (intentSubmittedRef.current) return
       intentSubmittedRef.current = true
-      void submitWaitlist(session)
+      void submitWaitlist()
       return
     }
     if (intentAuthOpenedRef.current) return
@@ -85,7 +78,7 @@ export function WaitlistProvider({ children }: { children: ReactNode }) {
   const startWaitlist = useCallback(() => {
     if (loading) return
     if (session && user) {
-      void submitWaitlist(session)
+      void submitWaitlist()
       return
     }
     window.location.assign(waitlistAuthPath(locale))
