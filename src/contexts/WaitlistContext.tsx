@@ -32,6 +32,8 @@ export function WaitlistProvider({ children }: { children: ReactNode }) {
   const intentSubmittedRef = useRef(false)
   const intentAuthOpenedRef = useRef(false)
 
+  const clearPendingFlag = user?.user_metadata?.waitlist_pending === true
+
   const submitWaitlist = useCallback(async () => {
     if (submittingRef.current) return
     submittingRef.current = true
@@ -48,6 +50,11 @@ export function WaitlistProvider({ children }: { children: ReactNode }) {
         throw new Error('waitlist_failed')
       }
       clearWaitlistQuery()
+      if (clearPendingFlag) {
+        await supabase.auth.updateUser({
+          data: { waitlist_pending: false },
+        })
+      }
       setNotice({ kind: 'success', email: joined.joined_email })
     } catch {
       setNotice({ kind: 'error' })
@@ -55,24 +62,32 @@ export function WaitlistProvider({ children }: { children: ReactNode }) {
       submittingRef.current = false
       setJoining(false)
     }
-  }, [locale])
+  }, [clearPendingFlag, locale])
 
   useEffect(() => {
     if (loading) return
-    if (!hasWaitlistQuery()) {
+    const queryIntent = hasWaitlistQuery()
+    if (!session || !user) {
       intentSubmittedRef.current = false
-      intentAuthOpenedRef.current = false
+      if (!queryIntent) {
+        intentAuthOpenedRef.current = false
+        return
+      }
+      if (intentAuthOpenedRef.current) return
+      intentAuthOpenedRef.current = true
+      openAuth('sign-up')
       return
     }
-    if (session && user) {
-      if (intentSubmittedRef.current) return
-      intentSubmittedRef.current = true
-      void submitWaitlist()
+    intentAuthOpenedRef.current = false
+    const pendingIntent =
+      queryIntent || user.user_metadata?.waitlist_pending === true
+    if (!pendingIntent) {
+      intentSubmittedRef.current = false
       return
     }
-    if (intentAuthOpenedRef.current) return
-    intentAuthOpenedRef.current = true
-    openAuth('sign-up')
+    if (intentSubmittedRef.current) return
+    intentSubmittedRef.current = true
+    void submitWaitlist()
   }, [loading, openAuth, session, submitWaitlist, user])
 
   const startWaitlist = useCallback(() => {

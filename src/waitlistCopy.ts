@@ -13,8 +13,8 @@ export type WaitlistCopy = {
 
 export const waitlistCopy: Record<Locale, WaitlistCopy> = {
   en: {
-    button: 'Add to waitlist',
-    adding: 'Adding...',
+    button: 'Join the waitlist',
+    adding: 'Joining...',
     successTitle: "You're on the waitlist",
     successMessage:
       "We've added {email} to our waitlist. We'll notify you when we open so you can come enjoy our services.",

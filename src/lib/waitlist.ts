@@ -27,8 +27,7 @@ export function waitlistAuthPath(locale: Locale) {
 }
 
 export function waitlistRedirectUrl(locale: Locale) {
-  const url = new URL('/account', window.location.origin)
-  url.searchParams.set('lang', locale)
-  if (hasWaitlistQuery()) url.searchParams.set(WAITLIST_QUERY_KEY, '1')
-  return url.toString()
+  // Keep this identical to the redirect URL used before the waitlist existed:
+  // Supabase Auth validates it against the project's Redirect URLs allow-list.
+  return `${window.location.origin}/account?lang=${locale}`
 }

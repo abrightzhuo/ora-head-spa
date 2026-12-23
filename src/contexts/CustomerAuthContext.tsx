@@ -10,7 +10,7 @@ import type { Session } from '@supabase/supabase-js'
 import { LockKeyhole, Mail, Phone, UserRound, X } from 'lucide-react'
 import { customerCopy } from '../customerCopy'
 import { supabase, type Membership } from '../lib/supabase'
-import { waitlistRedirectUrl } from '../lib/waitlist'
+import { hasWaitlistQuery, waitlistRedirectUrl } from '../lib/waitlist'
 import { useSiteStore } from '../store/useSiteStore'
 import {
   CustomerAuthContext,
@@ -18,6 +18,17 @@ import {
   type AuthMode,
   type CustomerAuthValue,
 } from './customerAuth'
+
+function isEmailRateLimited(
+  error: { code?: string; status?: number; message?: string } | null,
+) {
+  return Boolean(
+    error &&
+      (error.code === 'over_email_send_rate_limit' ||
+        error.status === 429 ||
+        /rate limit/i.test(error.message ?? '')),
+  )
+}
 
 export function CustomerAuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
@@ -161,9 +172,15 @@ function CustomerAuthModal({
       },
     })
     setBusy(false)
-    setMessage(error ? t.authFailed : t.confirmationResent)
-    setMessageIsSuccess(!error)
-    setCanResendConfirmation(Boolean(error))
+    if (error) {
+      setMessage(isEmailRateLimited(error) ? t.authRateLimited : t.authFailed)
+      setMessageIsSuccess(false)
+      setCanResendConfirmation(true)
+      return
+    }
+    setMessage(t.confirmationResent)
+    setMessageIsSuccess(true)
+    setCanResendConfirmation(false)
   }
 
   const submit = async (event: FormEvent) => {
@@ -204,6 +221,12 @@ function CustomerAuthModal({
           setCanResendConfirmation(true)
           return
         }
+        if (isEmailRateLimited(error)) {
+          setMessage(t.authRateLimited)
+          setMessageIsSuccess(false)
+          setCanResendConfirmation(true)
+          return
+        }
         setMessage(t.authFailed)
         setMessageIsSuccess(false)
         return
@@ -221,14 +244,17 @@ function CustomerAuthModal({
           account_type: 'customer',
           full_name: name.trim(),
           phone: phone.trim(),
-            contact_email: email.trim().toLowerCase(),
+          contact_email: email.trim().toLowerCase(),
+          ...(hasWaitlistQuery() ? { waitlist_pending: true } : {}),
         },
       },
     })
     setBusy(false)
     if (error) {
-      setMessage(t.authFailed)
+      const rateLimited = isEmailRateLimited(error)
+      setMessage(rateLimited ? t.authRateLimited : t.authFailed)
       setMessageIsSuccess(false)
+      setCanResendConfirmation(rateLimited)
       return
     }
     if (data.session) {

@@ -25,6 +25,7 @@ type CustomerText = {
   passwordMismatch: string
   passwordLength: string
   authFailed: string
+  authRateLimited: string
   emailNotConfirmed: string
   resendConfirmation: string
   confirmationResent: string
@@ -69,6 +70,7 @@ export const customerCopy: Record<Locale, CustomerText> = {
     confirmEmail: '注册成功！确认邮件已发送，请前往邮箱并点击邮件中的确认链接，然后再登录。',
     passwordMismatch: '两次输入的密码不一致。', passwordLength: '密码至少需要 8 个字符。',
     authFailed: '操作失败，请检查邮箱和密码后重试。',
+    authRateLimited: '邮件发送过于频繁，请稍后再试；若未收到确认邮件，请稍后点击重新发送。',
     emailNotConfirmed: '邮箱尚未确认。请先点击确认邮件中的链接。',
     resendConfirmation: '重新发送确认邮件', confirmationResent: '确认邮件已重新发送，请检查收件箱和垃圾邮件。',
     loginToPay: '支付前请先注册或登录。', continuePayment: '已登录，请再次点击支付继续。',
@@ -94,6 +96,7 @@ export const customerCopy: Record<Locale, CustomerText> = {
     confirmEmail: '註冊成功！確認郵件已發送，請前往郵箱並點擊郵件中的確認連結，然後再登入。',
     passwordMismatch: '兩次輸入的密碼不一致。', passwordLength: '密碼至少需要 8 個字元。',
     authFailed: '操作失敗，請檢查郵箱和密碼。',
+    authRateLimited: '郵件發送過於頻繁，請稍後再試；若未收到確認郵件，請稍後點擊重新發送。',
     emailNotConfirmed: '郵箱尚未確認。請先點擊確認郵件中的連結。',
     resendConfirmation: '重新發送確認郵件', confirmationResent: '確認郵件已重新發送，請檢查收件箱和垃圾郵件。',
     loginToPay: '付款前請先註冊或登入。', continuePayment: '已登入，請再次點擊付款繼續。',
@@ -119,6 +122,7 @@ export const customerCopy: Record<Locale, CustomerText> = {
     confirmEmail: 'Account created! We sent you a confirmation email. Open it and select the confirmation link before signing in.',
     passwordMismatch: 'Passwords do not match.', passwordLength: 'Password must be at least 8 characters.',
     authFailed: 'Unable to continue. Check your email and password.',
+    authRateLimited: 'Too many emails were requested. Please wait a little while and try again later.',
     emailNotConfirmed: 'Your email is not confirmed. Open the confirmation link before signing in.',
     resendConfirmation: 'Resend confirmation email', confirmationResent: 'Confirmation email sent again. Check your inbox and spam folder.',
     loginToPay: 'Register or sign in before payment.', continuePayment: 'Signed in. Select payment again to continue.',
@@ -144,6 +148,7 @@ export const customerCopy: Record<Locale, CustomerText> = {
     confirmEmail: '¡Cuenta creada! Te enviamos un correo de confirmación. Ábrelo y selecciona el enlace antes de iniciar sesión.',
     passwordMismatch: 'Las contraseñas no coinciden.', passwordLength: 'La contraseña debe tener al menos 8 caracteres.',
     authFailed: 'No se pudo continuar. Revisa tus datos.',
+    authRateLimited: 'Se han solicitado demasiados correos. Espera un momento e inténtalo de nuevo más tarde.',
     emailNotConfirmed: 'Tu correo aún no está confirmado. Abre el enlace de confirmación antes de iniciar sesión.',
     resendConfirmation: 'Reenviar correo de confirmación', confirmationResent: 'Correo de confirmación reenviado. Revisa tu bandeja de entrada y spam.',
     loginToPay: 'Regístrate o inicia sesión antes de pagar.', continuePayment: 'Sesión iniciada. Vuelve a pulsar pagar.',
@@ -166,6 +171,7 @@ export const customerCopy: Record<Locale, CustomerText> = {
     confirmEmail: 'Compte créé ! Un e-mail de confirmation vous a été envoyé. Ouvrez-le et cliquez sur le lien avant de vous connecter.',
     passwordMismatch: 'Les mots de passe ne correspondent pas.', passwordLength: 'Le mot de passe doit contenir au moins 8 caractères.',
     authFailed: 'Impossible de continuer. Vérifiez vos informations.',
+    authRateLimited: 'Trop d’e-mails ont été demandés. Veuillez patienter un instant et réessayer plus tard.',
     emailNotConfirmed: 'Votre adresse e-mail n’est pas confirmée. Ouvrez le lien de confirmation avant de vous connecter.',
     resendConfirmation: 'Renvoyer l’e-mail de confirmation', confirmationResent: 'E-mail de confirmation renvoyé. Vérifiez votre boîte de réception et vos indésirables.',
     loginToPay: 'Inscrivez-vous ou connectez-vous avant de payer.', continuePayment: 'Connecté. Cliquez de nouveau sur payer.',
@@ -188,6 +194,7 @@ export const customerCopy: Record<Locale, CustomerText> = {
     confirmEmail: '登録が完了しました。確認メールを送信しました。メール内の確認リンクを開いてからログインしてください。',
     passwordMismatch: 'パスワードが一致しません。', passwordLength: 'パスワードは8文字以上必要です。',
     authFailed: '続行できません。入力内容をご確認ください。',
+    authRateLimited: 'メールの送信回数が上限に達しました。しばらく時間をおいてから再度お試しください。',
     emailNotConfirmed: 'メールアドレスが未確認です。確認メールのリンクを開いてからログインしてください。',
     resendConfirmation: '確認メールを再送', confirmationResent: '確認メールを再送しました。受信トレイと迷惑メールをご確認ください。',
     loginToPay: 'お支払い前に登録またはログインしてください。', continuePayment: 'ログインしました。もう一度決済を選択してください。',
@@ -210,6 +217,7 @@ export const customerCopy: Record<Locale, CustomerText> = {
     confirmEmail: '가입이 완료되었습니다. 확인 이메일을 보냈습니다. 이메일의 확인 링크를 누른 후 로그인해 주세요.',
     passwordMismatch: '비밀번호가 일치하지 않습니다.', passwordLength: '비밀번호는 8자 이상이어야 합니다.',
     authFailed: '계속할 수 없습니다. 입력 내용을 확인해 주세요.',
+    authRateLimited: '이메일 요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.',
     emailNotConfirmed: '이메일이 아직 확인되지 않았습니다. 확인 메일의 링크를 연 후 로그인해 주세요.',
     resendConfirmation: '확인 이메일 다시 보내기', confirmationResent: '확인 이메일을 다시 보냈습니다. 받은편지함과 스팸함을 확인해 주세요.',
     loginToPay: '결제 전에 가입하거나 로그인해 주세요.', continuePayment: '로그인되었습니다. 결제를 다시 눌러 주세요.',
@@ -232,6 +240,7 @@ export const customerCopy: Record<Locale, CustomerText> = {
     confirmEmail: 'Konto erstellt! Wir haben eine Bestätigungs-E-Mail gesendet. Öffnen Sie sie und klicken Sie vor der Anmeldung auf den Bestätigungslink.',
     passwordMismatch: 'Die Passwörter stimmen nicht überein.', passwordLength: 'Das Passwort muss mindestens 8 Zeichen lang sein.',
     authFailed: 'Vorgang fehlgeschlagen. Bitte Angaben prüfen.',
+    authRateLimited: 'Zu viele E-Mail-Anfragen. Bitte warten Sie einen Moment und versuchen Sie es später erneut.',
     emailNotConfirmed: 'Ihre E-Mail-Adresse ist noch nicht bestätigt. Öffnen Sie vor der Anmeldung den Bestätigungslink.',
     resendConfirmation: 'Bestätigungs-E-Mail erneut senden', confirmationResent: 'Bestätigungs-E-Mail erneut gesendet. Prüfen Sie Posteingang und Spamordner.',
     loginToPay: 'Bitte vor der Zahlung registrieren oder anmelden.', continuePayment: 'Angemeldet. Bitte Zahlung erneut wählen.',
@@ -254,6 +263,7 @@ export const customerCopy: Record<Locale, CustomerText> = {
     confirmEmail: 'Аккаунт создан! Мы отправили письмо с подтверждением. Откройте его и перейдите по ссылке перед входом.',
     passwordMismatch: 'Пароли не совпадают.', passwordLength: 'Пароль должен содержать не менее 8 символов.',
     authFailed: 'Не удалось продолжить. Проверьте данные.',
+    authRateLimited: 'Слишком много запросов на отправку писем. Подождите немного и попробуйте позже.',
     emailNotConfirmed: 'Адрес электронной почты не подтверждён. Перед входом откройте ссылку из письма.',
     resendConfirmation: 'Отправить письмо повторно', confirmationResent: 'Письмо отправлено повторно. Проверьте входящие и папку «Спам».',
     loginToPay: 'Перед оплатой зарегистрируйтесь или войдите.', continuePayment: 'Вход выполнен. Нажмите оплатить еще раз.',
