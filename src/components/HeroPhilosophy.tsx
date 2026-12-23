@@ -34,17 +34,14 @@ export function Hero() {
         {comingSoon ? (
           <div className="hero__coming-soon-block reveal-up delay-3">
             <p className="hero__coming-soon">Coming soon</p>
-            <div className="hero__waitlist-row">
-              <button
-                className="button button--gold hero__waitlist-button"
-                type="button"
-                disabled={waitlistBusy}
-                onClick={startWaitlist}
-              >
-                {waitlistBusy ? waitlist.adding : waitlist.button}
-              </button>
-              <p className="hero__waitlist-note">{waitlist.buttonNote}</p>
-            </div>
+            <button
+              className="button button--gold hero__waitlist-button"
+              type="button"
+              disabled={waitlistBusy}
+              onClick={startWaitlist}
+            >
+              {waitlistBusy ? waitlist.adding : waitlist.button}
+            </button>
           </div>
         ) : (
           <div className="hero__actions reveal-up delay-3">
