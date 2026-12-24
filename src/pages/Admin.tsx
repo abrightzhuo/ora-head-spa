@@ -7,6 +7,7 @@ import {
   Clock3,
   Gift,
   LogOut,
+  Mail,
   MessageCircleQuestion,
   ReceiptText,
   RefreshCw,
@@ -28,6 +29,7 @@ import { OperationsSettings } from '../components/admin/OperationsSettings'
 import { ProfilePanel } from '../components/admin/ProfilePanel'
 import { ProviderProfilesManager } from '../components/admin/ProviderProfilesManager'
 import { TimeClockPanel } from '../components/admin/TimeClockPanel'
+import { WaitlistManager } from '../components/admin/WaitlistManager'
 import { BrandMark } from '../components/BrandMark'
 import {
   formatDateKey,
@@ -57,6 +59,7 @@ type SortDirection = 'near' | 'far'
 type AdminTab =
   | 'appointments'
   | 'customers'
+  | 'waitlist'
   | 'forum'
   | 'checkout'
     | 'memberships'
@@ -104,6 +107,7 @@ const adminCopy = {
     tabs: {
       appointments: '预约管理',
       customers: '顾客档案',
+      waitlist: '候补名单',
       forum: '顾客问答',
       checkout: 'Checkout / 收款',
         memberships: '会员卡',
@@ -226,6 +230,7 @@ const adminCopy = {
     tabs: {
       appointments: 'Bookings',
       customers: 'Customers',
+      waitlist: 'Waitlist',
       forum: 'Customer Q&A',
       checkout: 'Checkout',
         memberships: 'Memberships',
@@ -1128,6 +1133,15 @@ export default function Admin() {
             {t.tabs.customers}
           </button>
           <button
+            className={activeTab === 'waitlist' ? 'is-active' : ''}
+            type="button"
+            onClick={() => setActiveTab('waitlist')}
+            aria-pressed={activeTab === 'waitlist'}
+          >
+            <Mail size={17} />
+            {t.tabs.waitlist}
+          </button>
+          <button
             className={activeTab === 'forum' ? 'is-active' : ''}
             type="button"
             onClick={() => setActiveTab('forum')}
@@ -1381,6 +1395,8 @@ export default function Admin() {
           }
         />
       )}
+
+      {activeTab === 'waitlist' && <WaitlistManager locale={locale} />}
 
       {activeTab === 'forum' && <ForumManager locale={locale} />}
 

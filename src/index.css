@@ -5210,6 +5210,139 @@ h2 {
   min-width: 156px;
 }
 
+/* Admin: waitlist viewer */
+.waitlist-manager {
+  max-width: 1500px;
+  margin: 0 auto 22px;
+  padding: 24px;
+}
+
+.waitlist-manager__heading,
+.waitlist-manager__heading > div {
+  display: flex;
+  align-items: flex-start;
+}
+
+.waitlist-manager__heading {
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.waitlist-manager__heading > div {
+  gap: 11px;
+}
+
+.waitlist-manager__heading > div > svg {
+  margin-top: 3px;
+  color: var(--gold-dark);
+  flex: 0 0 auto;
+}
+
+.waitlist-manager__heading h2 {
+  margin: 0 0 6px;
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.waitlist-manager__heading p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.waitlist-manager__refresh {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  padding: 0 14px;
+  border: 1px solid var(--wood-line);
+  cursor: pointer;
+  color: var(--ink);
+  background: rgba(255, 253, 248, 0.8);
+  font-size: 12px;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.waitlist-manager__refresh:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--gold-dark);
+}
+
+.waitlist-manager__refresh:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.waitlist-manager__toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.waitlist-manager__toolbar .admin-search {
+  max-width: 460px;
+  flex: 1 1 260px;
+}
+
+.waitlist-manager__count {
+  margin-left: auto;
+  color: var(--ink-soft);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.waitlist-manager__state {
+  margin: 0;
+  padding: 48px 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  text-align: center;
+}
+
+.waitlist-manager__error {
+  margin: 0 0 16px;
+}
+
+.waitlist-manager .waitlist-manager__table-wrap {
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (max-width: 767px) {
+  .waitlist-manager {
+    padding: 20px 16px;
+  }
+
+  .waitlist-manager__heading {
+    flex-direction: column;
+  }
+
+  .waitlist-manager__toolbar .admin-search {
+    width: 100%;
+    max-width: none;
+    flex: 1 1 100%;
+  }
+
+  .waitlist-manager__toolbar .admin-filters {
+    width: 100%;
+  }
+
+  .waitlist-manager__toolbar .admin-filters select {
+    width: 100%;
+  }
+
+  .waitlist-manager__count {
+    margin-left: 0;
+  }
+}
+
 .admin-fee-action,
 .admin-fee-result {
   display: inline-flex;
