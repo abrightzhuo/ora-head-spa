@@ -9,6 +9,8 @@ type Props = {
 
 type WaitlistEntry = {
   email: string
+  full_name: string
+  phone: string
   locale: string
   created_at: string
 }
@@ -29,8 +31,8 @@ const labels = {
   zh: {
     title: '候补名单',
     note: '查看通过 Coming soon 页面加入候补的用户。',
-    searchPlaceholder: '搜索邮箱',
-    searchLabel: '搜索候补邮箱',
+    searchPlaceholder: '搜索姓名、邮箱或电话',
+    searchLabel: '搜索候补姓名、邮箱或电话',
     localeFilter: '按语言筛选',
     allLocales: '全部语言',
     refresh: '刷新',
@@ -45,6 +47,8 @@ const labels = {
       filtered === total ? `共 ${total} 人` : `显示 ${filtered} / 共 ${total} 人`,
     columns: {
       email: '邮箱',
+      name: '姓名',
+      phone: '电话',
       locale: '语言',
       createdAt: '加入时间',
     },
@@ -63,8 +67,8 @@ const labels = {
   en: {
     title: 'Waitlist',
     note: 'People who joined the waitlist from the Coming soon page.',
-    searchPlaceholder: 'Search email',
-    searchLabel: 'Search waitlist email',
+    searchPlaceholder: 'Search name, email or phone',
+    searchLabel: 'Search waitlist name, email or phone',
     localeFilter: 'Filter by language',
     allLocales: 'All languages',
     refresh: 'Refresh',
@@ -81,6 +85,8 @@ const labels = {
         : `Showing ${filtered} of ${total}`,
     columns: {
       email: 'Email',
+      name: 'Name',
+      phone: 'Phone',
       locale: 'Language',
       createdAt: 'Joined at',
     },
@@ -142,6 +148,8 @@ export function WaitlistManager({ locale }: Props) {
           )
           .map((row) => ({
             email: row.email,
+            full_name: typeof row.full_name === 'string' ? row.full_name : '',
+            phone: typeof row.phone === 'string' ? row.phone : '',
             locale: typeof row.locale === 'string' ? row.locale : '',
             created_at: typeof row.created_at === 'string' ? row.created_at : '',
           })),
@@ -173,7 +181,9 @@ export function WaitlistManager({ locale }: Props) {
     return entries.filter((entry) => {
       if (localeFilter !== 'all' && entry.locale !== localeFilter) return false
       if (!needle) return true
-      return entry.email.toLowerCase().includes(needle)
+      return [entry.email, entry.full_name, entry.phone].some((value) =>
+        value.toLowerCase().includes(needle),
+      )
     })
   }, [entries, localeFilter, query])
 
@@ -254,6 +264,8 @@ export function WaitlistManager({ locale }: Props) {
             <thead>
               <tr>
                 <th>{t.columns.email}</th>
+                <th>{t.columns.name}</th>
+                <th>{t.columns.phone}</th>
                 <th>{t.columns.locale}</th>
                 <th>{t.columns.createdAt}</th>
               </tr>
@@ -262,7 +274,17 @@ export function WaitlistManager({ locale }: Props) {
               {visible.map((entry) => (
                 <tr key={entry.email}>
                   <td data-label={t.columns.email}>
-                    <strong>{entry.email}</strong>
+                    <strong className="waitlist-manager__email">
+                      {entry.email}
+                    </strong>
+                  </td>
+                  <td data-label={t.columns.name}>
+                    {entry.full_name || '—'}
+                  </td>
+                  <td data-label={t.columns.phone}>
+                    <span className="waitlist-manager__phone">
+                      {entry.phone || '—'}
+                    </span>
                   </td>
                   <td data-label={t.columns.locale}>
                     {formatLocale(entry.locale)}

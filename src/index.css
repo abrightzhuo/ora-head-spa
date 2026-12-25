@@ -5297,6 +5297,15 @@ h2 {
   white-space: nowrap;
 }
 
+.waitlist-manager__email {
+  display: inline-block;
+  overflow-wrap: anywhere;
+}
+
+.waitlist-manager__phone {
+  white-space: nowrap;
+}
+
 .waitlist-manager__state {
   margin: 0;
   padding: 48px 0;
