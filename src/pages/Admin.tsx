@@ -3,6 +3,7 @@ import type { Session } from '@supabase/supabase-js'
 import {
   Banknote,
   BadgeCheck,
+  BarChart3,
   CalendarDays,
   Clock3,
   Gift,
@@ -18,6 +19,7 @@ import {
   UserRound,
   Users,
 } from 'lucide-react'
+import { AnalyticsDashboard } from '../components/admin/AnalyticsDashboard'
 import { AppointmentCalendar } from '../components/admin/AppointmentCalendar'
 import { CheckoutManager } from '../components/admin/CheckoutManager'
 import { CustomerRecordsPanel } from '../components/admin/CustomerRecordsPanel'
@@ -59,6 +61,7 @@ type SortDirection = 'near' | 'far'
 type AdminTab =
   | 'appointments'
   | 'customers'
+  | 'analytics'
   | 'waitlist'
   | 'forum'
   | 'checkout'
@@ -107,6 +110,7 @@ const adminCopy = {
     tabs: {
       appointments: '预约管理',
       customers: '顾客档案',
+      analytics: '网站统计',
       waitlist: '候补名单',
       forum: '顾客问答',
       checkout: 'Checkout / 收款',
@@ -230,6 +234,7 @@ const adminCopy = {
     tabs: {
       appointments: 'Bookings',
       customers: 'Customers',
+      analytics: 'Site Analytics',
       waitlist: 'Waitlist',
       forum: 'Customer Q&A',
       checkout: 'Checkout',
@@ -1133,6 +1138,15 @@ export default function Admin() {
             {t.tabs.customers}
           </button>
           <button
+            className={activeTab === 'analytics' ? 'is-active' : ''}
+            type="button"
+            onClick={() => setActiveTab('analytics')}
+            aria-pressed={activeTab === 'analytics'}
+          >
+            <BarChart3 size={17} />
+            {t.tabs.analytics}
+          </button>
+          <button
             className={activeTab === 'waitlist' ? 'is-active' : ''}
             type="button"
             onClick={() => setActiveTab('waitlist')}
@@ -1395,6 +1409,8 @@ export default function Admin() {
           }
         />
       )}
+
+      {activeTab === 'analytics' && <AnalyticsDashboard locale={locale} />}
 
       {activeTab === 'waitlist' && <WaitlistManager locale={locale} />}
 

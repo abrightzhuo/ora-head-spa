@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { JsonLd } from './components/JsonLd'
 import { MobileAppNav } from './components/MobileAppNav'
+import { SiteAnalyticsTracker } from './components/SiteAnalyticsTracker'
 import { breadcrumbGraph } from './data/structuredData'
 import AboutPage from './pages/About'
 import Home from './pages/Home'
@@ -219,6 +220,7 @@ export default function App() {
 
   return (
     <>
+      <SiteAnalyticsTracker />
       {breadcrumbs && <JsonLd data={breadcrumbGraph(breadcrumbs)} id="breadcrumb" />}
       {page}
       {path !== '/admin' && !isLite && <MobileAppNav />}
