@@ -562,8 +562,8 @@ export function AnalyticsDashboard({ locale }: Props) {
 
   return (
     <section className="admin-panel analytics-dashboard">
-      <div className="analytics-dashboard__header">
-        <div className="analytics-dashboard__heading">
+      <header className="admin-panel__header analytics-dashboard__header">
+        <div className="admin-panel__title">
           <BarChart3 size={21} aria-hidden="true" />
           <div>
             <h2>{t.title}</h2>
@@ -589,17 +589,19 @@ export function AnalyticsDashboard({ locale }: Props) {
             ))}
           </div>
           <button
-            className="analytics-refresh"
+            className="admin-toolbar__refresh"
             type="button"
             onClick={() => setReloadKey((current) => current + 1)}
             disabled={loading}
+            aria-label={loading ? t.refreshing : t.refresh}
+            title={loading ? t.refreshing : t.refresh}
           >
             <RefreshCw size={15} className={loading ? 'is-spinning' : ''} />
-            {loading ? t.refreshing : t.refresh}
           </button>
         </div>
-      </div>
+      </header>
 
+      <div className="analytics-dashboard__body">
       {error && (
         <p className="admin-error analytics-dashboard__error" role="alert">
           {t.error}
@@ -843,6 +845,7 @@ export function AnalyticsDashboard({ locale }: Props) {
           </section>
         </>
       )}
+      </div>
     </section>
   )
 }

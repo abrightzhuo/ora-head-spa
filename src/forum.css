@@ -298,29 +298,14 @@
 
 /* Admin: customer Q&A manager */
 
-.forum-manager__heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 20px;
+.forum-manager {
+  overflow: hidden;
 }
 
-.forum-manager__heading h2 {
-  margin: 0 0 6px;
-  font-family: var(--display);
-  font-size: 26px;
-  font-weight: 500;
+.forum-manager__body {
+  padding: 20px 24px 24px;
 }
 
-.forum-manager__heading p {
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: 14px;
-}
-
-.forum-manager__refresh,
 .forum-manager__filters button {
   padding: 9px 16px;
   border: 1px solid var(--line);
@@ -544,5 +529,9 @@
   .forum-thread,
   .forum-manager__item {
     padding: 18px 16px;
+  }
+
+  .forum-manager__body {
+    padding: 16px;
   }
 }

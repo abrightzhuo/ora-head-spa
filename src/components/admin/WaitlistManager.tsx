@@ -195,26 +195,28 @@ export function WaitlistManager({ locale }: Props) {
 
   return (
     <section className="admin-panel waitlist-manager">
-      <div className="waitlist-manager__heading">
-        <div>
-          <Mail size={20} aria-hidden="true" />
+      <header className="admin-panel__header waitlist-manager__header">
+        <div className="admin-panel__title">
+          <Mail size={21} aria-hidden="true" />
           <div>
             <h2>{t.title}</h2>
             <p>{t.note}</p>
           </div>
         </div>
         <button
-          className="waitlist-manager__refresh"
+          className="admin-toolbar__refresh"
           type="button"
           onClick={() => void load()}
           disabled={loading}
+          aria-label={loading ? t.refreshing : t.refresh}
+          title={loading ? t.refreshing : t.refresh}
         >
-          <RefreshCw size={16} className={loading ? 'is-spinning' : ''} />
-          {loading ? t.refreshing : t.refresh}
+          <RefreshCw size={15} className={loading ? 'is-spinning' : ''} />
         </button>
-      </div>
+      </header>
 
-      <div className="waitlist-manager__toolbar">
+      <div className="waitlist-manager__body">
+        <div className="waitlist-manager__toolbar">
         <label className="admin-search">
           <Search size={17} />
           <input
@@ -301,6 +303,7 @@ export function WaitlistManager({ locale }: Props) {
           </table>
         </div>
       )}
+      </div>
     </section>
   )
 }

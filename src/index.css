@@ -3303,6 +3303,51 @@ h2 {
   backdrop-filter: blur(12px);
 }
 
+.admin-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 24px;
+  border-bottom: 1px solid var(--wood-line);
+}
+
+.admin-panel__title {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 11px;
+}
+
+.admin-panel__title > svg {
+  flex: 0 0 auto;
+  color: var(--gold-dark);
+}
+
+.admin-panel__title h2,
+.admin-panel__title p {
+  margin: 0;
+}
+
+.admin-panel__title h2 {
+  font-size: 17px;
+}
+
+.admin-panel__title p {
+  margin-top: 4px;
+  color: var(--ink-soft);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-width: 680px) {
+  .admin-panel__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+}
+
 .admin-kicker {
   margin-bottom: 12px;
   color: var(--gold-dark);
@@ -5214,67 +5259,11 @@ h2 {
 .waitlist-manager {
   max-width: 1500px;
   margin: 0 auto 22px;
-  padding: 24px;
+  overflow: hidden;
 }
 
-.waitlist-manager__heading,
-.waitlist-manager__heading > div {
-  display: flex;
-  align-items: flex-start;
-}
-
-.waitlist-manager__heading {
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-.waitlist-manager__heading > div {
-  gap: 11px;
-}
-
-.waitlist-manager__heading > div > svg {
-  margin-top: 3px;
-  color: var(--gold-dark);
-  flex: 0 0 auto;
-}
-
-.waitlist-manager__heading h2 {
-  margin: 0 0 6px;
-  font-family: var(--display);
-  font-size: 26px;
-  font-weight: 500;
-}
-
-.waitlist-manager__heading p {
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.waitlist-manager__refresh {
-  display: inline-flex;
-  min-height: 40px;
-  align-items: center;
-  padding: 0 14px;
-  border: 1px solid var(--wood-line);
-  cursor: pointer;
-  color: var(--ink);
-  background: rgba(255, 253, 248, 0.8);
-  font-size: 12px;
-  gap: 8px;
-  white-space: nowrap;
-}
-
-.waitlist-manager__refresh:hover:not(:disabled) {
-  border-color: var(--gold);
-  color: var(--gold-dark);
-}
-
-.waitlist-manager__refresh:disabled {
-  cursor: wait;
-  opacity: 0.65;
+.waitlist-manager__body {
+  padding: 20px 24px 24px;
 }
 
 .waitlist-manager__toolbar {
@@ -5325,12 +5314,8 @@ h2 {
 }
 
 @media (max-width: 767px) {
-  .waitlist-manager {
-    padding: 20px 16px;
-  }
-
-  .waitlist-manager__heading {
-    flex-direction: column;
+  .waitlist-manager__body {
+    padding: 16px;
   }
 
   .waitlist-manager__toolbar .admin-search {
@@ -5365,43 +5350,15 @@ h2 {
 .analytics-dashboard {
   max-width: 1500px;
   margin: 0 auto 22px;
-  padding: 24px;
+  overflow: hidden;
+}
+
+.analytics-dashboard__body {
+  padding: 20px 24px 24px;
 }
 
 .analytics-dashboard__header {
-  display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-.analytics-dashboard__heading {
-  display: flex;
-  align-items: flex-start;
-  gap: 11px;
-}
-
-.analytics-dashboard__heading > svg {
-  margin-top: 3px;
-  flex: 0 0 auto;
-  color: var(--gold-dark);
-}
-
-.analytics-dashboard__heading h2 {
-  margin: 0 0 6px;
-  font-family: var(--display);
-  font-size: 26px;
-  font-weight: 500;
-}
-
-.analytics-dashboard__heading p {
-  max-width: 720px;
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: 13px;
-  line-height: 1.6;
 }
 
 .analytics-dashboard__controls {
@@ -5432,30 +5389,6 @@ h2 {
 .analytics-range button.is-active {
   color: var(--ivory);
   background: var(--gold-dark);
-}
-
-.analytics-refresh {
-  display: inline-flex;
-  min-height: 40px;
-  align-items: center;
-  padding: 0 14px;
-  border: 1px solid var(--wood-line);
-  cursor: pointer;
-  color: var(--ink);
-  background: rgba(255, 253, 248, 0.8);
-  font-size: 12px;
-  gap: 8px;
-  white-space: nowrap;
-}
-
-.analytics-refresh:hover:not(:disabled) {
-  border-color: var(--gold);
-  color: var(--gold-dark);
-}
-
-.analytics-refresh:disabled {
-  cursor: wait;
-  opacity: 0.65;
 }
 
 .analytics-dashboard__error {
@@ -5791,8 +5724,8 @@ h2 {
 }
 
 @media (max-width: 767px) {
-  .analytics-dashboard {
-    padding: 20px 16px;
+  .analytics-dashboard__body {
+    padding: 16px;
   }
 
   .analytics-kpis {

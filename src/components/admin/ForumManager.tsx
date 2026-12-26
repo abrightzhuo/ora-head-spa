@@ -1,5 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Check, EyeOff, Send, Trash2 } from 'lucide-react'
+import {
+  Check,
+  EyeOff,
+  MessageCircleQuestion,
+  RefreshCw,
+  Send,
+  Trash2,
+} from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 
 type ForumAnswer = {
@@ -247,22 +254,28 @@ export function ForumManager({ locale }: Props) {
 
   return (
     <section className="admin-panel forum-manager">
-      <div className="forum-manager__heading">
-        <div>
-          <h2>{t.title}</h2>
-          <p>{t.note}</p>
+      <header className="admin-panel__header forum-manager__header">
+        <div className="admin-panel__title">
+          <MessageCircleQuestion size={21} aria-hidden="true" />
+          <div>
+            <h2>{t.title}</h2>
+            <p>{t.note}</p>
+          </div>
         </div>
         <button
-          className="forum-manager__refresh"
+          className="admin-toolbar__refresh"
           type="button"
           onClick={() => void load()}
           disabled={loading}
+          aria-label={loading ? t.refreshing : t.refresh}
+          title={loading ? t.refreshing : t.refresh}
         >
-          {loading ? t.refreshing : t.refresh}
+          <RefreshCw size={15} className={loading ? 'is-spinning' : ''} />
         </button>
-      </div>
+      </header>
 
-      <div className="forum-manager__filters">
+      <div className="forum-manager__body">
+        <div className="forum-manager__filters">
         {filters.map((item) => (
           <button
             className={filter === item.key ? 'is-active' : ''}
@@ -392,6 +405,7 @@ export function ForumManager({ locale }: Props) {
           ))}
         </ul>
       )}
+      </div>
     </section>
   )
 }
