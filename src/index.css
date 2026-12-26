@@ -5438,11 +5438,11 @@ h2 {
 .analytics-kpi__value {
   margin: 8px 0 5px;
   color: var(--ink);
-  font-family: var(--display);
+  font-family: var(--body);
   font-size: 30px;
+  font-variant-numeric: lining-nums tabular-nums;
   font-weight: 500;
   line-height: 1.08;
-  font-variant-numeric: tabular-nums;
 }
 
 .analytics-kpi__hint {
