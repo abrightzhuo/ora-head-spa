@@ -9126,13 +9126,22 @@ html[data-coming-soon='true'] .hero {
   inset: 0;
 }
 
-/* 简化版首屏右下角的品牌视频预览窗：点击后全屏播放原画质带声音版本 */
-.about-page__hero-video {
+/* 首屏右下角的品牌视频预览窗（上下两张）：点击后全屏播放原画质带声音版本 */
+.about-page__hero-videos {
   position: absolute;
   z-index: 2;
   right: 2%;
   bottom: 11%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2vw, 34px);
   width: 25.5%;
+}
+
+.about-page__hero-video {
+  position: relative;
+  display: block;
+  width: 100%;
   aspect-ratio: 1.84 / 1;
   padding: 0;
   border: 0;
@@ -9226,13 +9235,18 @@ body.about-video-open {
     grid-row: 1;
   }
 
-  .about-page__hero-video {
+  .about-page__hero-videos {
     position: relative;
     grid-row: 2;
     right: auto;
     bottom: auto;
     width: calc(100% - 40px);
     margin: 28px auto 0;
+    gap: 14px;
+  }
+
+  .about-page__hero-video {
+    width: 100%;
     aspect-ratio: 16 / 9;
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
   }

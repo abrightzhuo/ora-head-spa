@@ -577,21 +577,38 @@ const aboutCopy: Record<Locale, AboutCopy> = {
   ru: russian,
 }
 
+const heroVideos = [
+  {
+    preview: '/videos/toudaotang-2026-2.mp4',
+    hq: '/videos/toudaotang-2026-2-hq.mp4',
+    poster: '/images/toudaotang-poster-2.jpg',
+    label: 'Play 2026 TouDaoTang brand film part 2 in fullscreen with sound',
+  },
+  {
+    preview: '/videos/toudaotang-2026.mp4',
+    hq: '/videos/toudaotang-2026-hq.mp4',
+    poster: '/images/toudaotang-poster.jpg',
+    label: 'Play 2026 TouDaoTang brand film in fullscreen with sound',
+  },
+]
+
 export default function AboutPage({ simple = false }: { simple?: boolean } = {}) {
   const locale = useSiteStore((state) => state.locale)
   const t = aboutCopy[locale]
   const bookHref = `${localeHomePath(locale, siteHomePath())}#booking`
-  const [videoOpen, setVideoOpen] = useState(false)
+  const [activeVideo, setActiveVideo] = useState<number | null>(null)
+  const videoOpen = activeVideo !== null
+  const activeHeroVideo = activeVideo === null ? null : heroVideos[activeVideo]
   const videoModalRef = useRef<HTMLDivElement>(null)
   const videoPlayerRef = useRef<HTMLVideoElement>(null)
 
   const closeVideo = () => {
     if (document.fullscreenElement) void document.exitFullscreen().catch(() => {})
-    setVideoOpen(false)
+    setActiveVideo(null)
   }
 
-  const openVideo = () => {
-    setVideoOpen(true)
+  const openVideo = (index: number) => {
+    setActiveVideo(index)
     const modal = videoModalRef.current
     if (modal && typeof modal.requestFullscreen === 'function') {
       void modal.requestFullscreen().catch(() => {})
@@ -604,7 +621,7 @@ export default function AboutPage({ simple = false }: { simple?: boolean } = {})
       if (event.key === 'Escape') closeVideo()
     }
     const onFullscreenChange = () => {
-      if (!document.fullscreenElement) setVideoOpen(false)
+      if (!document.fullscreenElement) setActiveVideo(null)
     }
     document.addEventListener('keydown', onKey)
     document.addEventListener('fullscreenchange', onFullscreenChange)
@@ -644,26 +661,31 @@ export default function AboutPage({ simple = false }: { simple?: boolean } = {})
 
       <section className="about-page__hero">
         <img src="/images/about/story-hero-autumn.jpg" alt="" />
-        <button
-          type="button"
-          className="about-page__hero-video"
-          onClick={openVideo}
-          aria-label="Play 2026 TouDaoTang brand film in fullscreen with sound"
-        >
-          <video
-            src="/videos/toudaotang-2026.mp4"
-            poster="/images/toudaotang-poster.jpg"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-hidden="true"
-          />
-          <span className="about-page__hero-video-play">
-            <Play size={22} fill="currentColor" />
-          </span>
-        </button>
+        <div className="about-page__hero-videos">
+          {heroVideos.map((video, index) => (
+            <button
+              key={video.preview}
+              type="button"
+              className="about-page__hero-video"
+              onClick={() => openVideo(index)}
+              aria-label={video.label}
+            >
+              <video
+                src={video.preview}
+                poster={video.poster}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-hidden="true"
+              />
+              <span className="about-page__hero-video-play">
+                <Play size={22} fill="currentColor" />
+              </span>
+            </button>
+          ))}
+        </div>
         <div className="about-page__hero-inner">
           <p className="eyebrow eyebrow--light">{t.hero.eyebrow}</p>
           <h1>
@@ -752,12 +774,13 @@ export default function AboutPage({ simple = false }: { simple?: boolean } = {})
         >
           <X size={22} />
         </button>
-        {videoOpen && (
+        {videoOpen && activeHeroVideo && (
           <video
+            key={activeHeroVideo.hq}
             ref={videoPlayerRef}
             className="about-video-modal__player"
-            src="/videos/toudaotang-2026-hq.mp4"
-            poster="/images/toudaotang-poster.jpg"
+            src={activeHeroVideo.hq}
+            poster={activeHeroVideo.poster}
             controls
             autoPlay
             playsInline
