@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { SpaceGallery, Testimonials } from '../components/SpaceAbout'
 import { BookingV2 } from '../components/BookingV2'
+import { SquareBookingSection } from '../components/SquareBookingSection'
 import { BrandFacts } from '../components/BrandFacts'
 import { Faq } from '../components/Faq'
 import { Footer, MobileTabBar } from '../components/FooterMobile'
@@ -10,7 +11,7 @@ import { Ritual, Services } from '../components/ServicesRitual'
 import { isComingSoon } from '../lib/comingSoon'
 import { useSiteStore } from '../store/useSiteStore'
 
-export default function Home() {
+export default function Home({ square = false }: { square?: boolean } = {}) {
   const setActiveSection = useSiteStore((state) => state.setActiveSection)
   const comingSoon = isComingSoon()
 
@@ -90,7 +91,7 @@ export default function Home() {
             <SpaceGallery />
             <Testimonials />
             <Faq />
-            <BookingV2 />
+            {square ? <SquareBookingSection /> : <BookingV2 />}
           </>
         )}
       </main>

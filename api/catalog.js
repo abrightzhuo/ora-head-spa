@@ -1,4 +1,8 @@
 import availabilityHandler from './_lib/availability.js'
+import {
+  handleSquareAvailability,
+  handleSquareCatalog,
+} from './_lib/square-appointments.js'
 import { getServerClient, json } from './_lib/supabase.js'
 import { providerLocalizations } from './_lib/provider-localizations.js'
 
@@ -61,6 +65,14 @@ export default async function handler(request, response) {
   // 以避开 Hobby 计划 12 个函数的部署上限。
   if (request.query?.view === 'availability') {
     return availabilityHandler(request, response)
+  }
+
+  if (request.query?.view === 'square') {
+    return handleSquareCatalog(request, response)
+  }
+
+  if (request.query?.view === 'square-availability') {
+    return handleSquareAvailability(request, response)
   }
 
   if (request.method !== 'GET') {

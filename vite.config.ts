@@ -12,7 +12,7 @@ import { siteGraph, toJsonLdText } from './src/data/structuredData'
  */
 const rewriteSitePreview = (url?: string) => {
   const match = url?.match(
-    /^\/(?:preview|full|zh|zh-tw|es|fr|ja|ko|de|ru)\/?(\?.*)?$/,
+    /^\/(?:preview|square|full|zh|zh-tw|es|fr|ja|ko|de|ru)\/?(\?.*)?$/,
   )
   return match ? `/index-bak.html${match[1] ?? ''}` : undefined
 }

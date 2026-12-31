@@ -72,6 +72,10 @@ type SquareConfig = {
   applicationId: string | null
   locationId: string | null
   environment: 'sandbox' | 'production'
+  appointments?: {
+    ready: boolean
+    reason: string | null
+  }
 }
 
 type SquareCard = {
@@ -485,7 +489,18 @@ const cancellationPolicyCopy: Record<
 
 const serviceCodes = ['pure-reset', 'vital-glow', 'deep-stillness']
 
-function localizedService(service: BookingService, locale: Locale) {
+function localizedService(
+  service: BookingService,
+  locale: Locale,
+  squareCatalog = false,
+) {
+  if (squareCatalog) {
+    return {
+      name: service.name,
+      description: service.description,
+      expectations: service.what_to_expect,
+    }
+  }
   const localized =
     copy[locale].services.items[serviceCodes.indexOf(service.code)]
 
@@ -515,7 +530,13 @@ function providerSupports(
   return provider.service_ids.includes(serviceId)
 }
 
-export function BookingV2() {
+export function BookingV2({
+  squareMode = false,
+  notice,
+}: {
+  squareMode?: boolean
+  notice?: string
+} = {}) {
   const locale = useSiteStore((state) => state.locale)
   const t = copy[locale]
   const labels = extraCopy[locale]
@@ -538,7 +559,7 @@ export function BookingV2() {
       ? session.user.user_metadata.contact_email.trim()
       : session?.user.email?.trim() ?? ''
   const { catalog, loading: catalogLoading, error: catalogError } =
-    useBookingCatalog()
+    useBookingCatalog(squareMode)
   const { servicePrice } = useMembershipPricing()
   const requestedBooking = new URLSearchParams(window.location.search)
   const requestedProviderId = requestedBooking.get('provider') ?? ''
@@ -569,9 +590,13 @@ export function BookingV2() {
   const service = catalog?.services.find(
     (item) => item.id === form.serviceId,
   )
-  const serviceText = service ? localizedService(service, locale) : null
+  const serviceText = service
+    ? localizedService(service, locale, squareMode)
+    : null
   const displayedServicePrice = service
-    ? servicePrice(service, form.startsAt || form.date)
+    ? squareMode
+      ? service.price_cents
+      : servicePrice(service, form.startsAt || form.date)
     : null
   const providers = useMemo(
     () =>
@@ -827,11 +852,15 @@ export function BookingV2() {
         date: form.date,
       })
       if (form.providerId) query.set('providerId', form.providerId)
+      const availabilityView = squareMode
+        ? 'square-availability'
+        : 'availability'
 
       try {
-        const response = await fetch(`/api/catalog?view=availability&${query}`, {
-          signal: controller.signal,
-        })
+        const response = await fetch(
+          `/api/catalog?view=${availabilityView}&${query}`,
+          { signal: controller.signal },
+        )
         const result = (await response.json()) as { slots?: Slot[] }
         if (!response.ok) throw new Error('availability_unavailable')
         setSlots(result.slots ?? [])
@@ -843,7 +872,7 @@ export function BookingV2() {
     }
     void loadSlots()
     return () => controller.abort()
-  }, [form.date, form.providerId, form.serviceId])
+  }, [form.date, form.providerId, form.serviceId, squareMode])
 
   const update = (field: keyof FormState, value: string) => {
     setForm((current) => ({ ...current, [field]: value }))
@@ -940,6 +969,7 @@ export function BookingV2() {
           sourceId,
           idempotencyKey,
           paymentPolicyAccepted,
+          ...(squareMode ? { mode: 'square' } : {}),
         }),
       })
       const result = (await response.json()) as {
@@ -1001,6 +1031,13 @@ export function BookingV2() {
   return (
     <section className="booking" id="booking">
       <div className="booking__glow" aria-hidden="true" />
+      {notice && (
+        <div className="section-shell">
+          <p className="booking-square-notice" role="status">
+            {notice}
+          </p>
+        </div>
+      )}
       <div className="section-shell booking__inner">
         <div className="booking__content observe-reveal">
           <p className="eyebrow eyebrow--light">{t.booking.eyebrow}</p>
@@ -1118,12 +1155,21 @@ export function BookingV2() {
                   >
                     <option value="">{labels.selectService}</option>
                     {catalog.services.map((item) => {
-                      const localized = localizedService(item, locale)
+                      const localized = localizedService(
+                        item,
+                        locale,
+                        squareMode,
+                      )
                       return (
                         <option key={item.id} value={item.id}>
                           {localized.name} ·{' '}
                           {money(
-                            servicePrice(item, form.startsAt || form.date),
+                            squareMode
+                              ? item.price_cents
+                              : servicePrice(
+                                  item,
+                                  form.startsAt || form.date,
+                                ),
                           )}{' '}
                           ·{' '}
                           {item.duration_minutes} {minuteCopy[locale]}
@@ -1146,17 +1192,19 @@ export function BookingV2() {
                         {minuteCopy[locale]}
                       </span>
                     </div>
-                    <p>
-                      {serviceText?.description}
-                    </p>
-                    <div>
-                      <span>{labels.expect}</span>
-                      <ul>
-                        {serviceText?.expectations.map((step) => (
-                          <li key={step}>{step}</li>
-                        ))}
-                      </ul>
-                    </div>
+                    {serviceText?.description && (
+                      <p>{serviceText.description}</p>
+                    )}
+                    {(serviceText?.expectations.length ?? 0) > 0 && (
+                      <div>
+                        <span>{labels.expect}</span>
+                        <ul>
+                          {serviceText?.expectations.map((step) => (
+                            <li key={step}>{step}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </div>
                 )}
 
@@ -1198,7 +1246,7 @@ export function BookingV2() {
                   </label>
                 </div>
 
-                {form.serviceId && providers.length > 0 && (
+                {!squareMode && form.serviceId && providers.length > 0 && (
                   <div className="booking-provider-list">
                     {providers.map((provider) => (
                       <article

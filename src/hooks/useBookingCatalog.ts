@@ -65,7 +65,7 @@ export type BookingCatalog = {
   providers: BookingProvider[]
 }
 
-export function useBookingCatalog() {
+export function useBookingCatalog(squareAppointments = false) {
   const [catalog, setCatalog] = useState<BookingCatalog | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
@@ -74,7 +74,9 @@ export function useBookingCatalog() {
     setLoading(true)
     setError(false)
     try {
-      const response = await fetch('/api/catalog')
+      const response = await fetch(
+        squareAppointments ? '/api/catalog?view=square' : '/api/catalog',
+      )
       const result = (await response.json()) as BookingCatalog
       if (!response.ok) throw new Error('catalog_unavailable')
       setCatalog(result)
@@ -83,7 +85,7 @@ export function useBookingCatalog() {
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [squareAppointments])
 
   useEffect(() => {
     void load()

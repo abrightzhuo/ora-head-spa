@@ -1,6 +1,11 @@
 {
   "routes": [
     { "src": "^/(preview|full)/?$", "dest": "/preview.html" },
+    {
+      "src": "^/square/?$",
+      "dest": "/preview.html",
+      "headers": { "X-Robots-Tag": "noindex, nofollow" }
+    },
     { "src": "^/about/?$", "dest": "/about.html" },
     { "src": "^/gift-cards/?$", "dest": "/gift-cards.html" },
     { "src": "^/membership/?$", "dest": "/membership.html" },

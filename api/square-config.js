@@ -1,4 +1,5 @@
 import { json } from './_lib/supabase.js'
+import { getSquareAppointmentsStatus } from './_lib/square-appointments.js'
 
 export default async function handler(request, response) {
   if (request.method !== 'GET') {
@@ -12,6 +13,9 @@ export default async function handler(request, response) {
   const environment = process.env.SQUARE_ENVIRONMENT ?? 'sandbox'
   const accessToken = process.env.SQUARE_ACCESS_TOKEN
   const configured = Boolean(applicationId && locationId && accessToken)
+  const appointments = await getSquareAppointmentsStatus()
+
+  response.setHeader('Cache-Control', 'private, no-store, max-age=0')
 
   if (!configured) {
     return json(response, 200, {
@@ -21,6 +25,7 @@ export default async function handler(request, response) {
       locationId: locationId ?? null,
       environment,
       error: 'square_not_configured',
+      appointments,
     })
   }
 
@@ -50,6 +55,7 @@ export default async function handler(request, response) {
         locationId,
         environment,
         error: result.errors?.[0]?.code ?? 'square_connection_failed',
+        appointments,
       })
     }
 
@@ -65,6 +71,7 @@ export default async function handler(request, response) {
       cardProcessing:
         result.location.capabilities?.includes('CREDIT_CARD_PROCESSING') ??
         false,
+      appointments,
     })
   } catch {
     return json(response, 200, {
@@ -74,6 +81,7 @@ export default async function handler(request, response) {
       locationId,
       environment,
       error: 'square_connection_failed',
+      appointments,
     })
   }
 }

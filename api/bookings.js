@@ -4,6 +4,7 @@ import {
   json,
 } from './_lib/supabase.js'
 import { sendBookingConfirmation } from './_lib/booking-notifications.js'
+import { handleSquareBooking } from './_lib/square-appointments.js'
 
 const uuidPattern =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
@@ -1179,6 +1180,11 @@ export default async function handler(request, response) {
   }
 
   const { adminClient, user, email: accountEmail } = authenticated
+
+  if (request.body?.mode === 'square') {
+    return handleSquareBooking(request, response, authenticated)
+  }
+
   const requestedName =
     typeof request.body?.name === 'string' ? request.body.name.trim() : ''
   const requestedPhone =

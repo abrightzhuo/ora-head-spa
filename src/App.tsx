@@ -86,6 +86,7 @@ export default function App() {
     path === '/account-lite' ||
     path === '/about-lite'
   const isHome = path === '/' || path === '/preview'
+  const isSquare = path === '/square'
   // 首页的规范地址是 /preview（英文）或 /<slug>（其它语言）
   const publicRoute = isHome ? '/preview' : path
   const canonicalPath =
@@ -134,8 +135,8 @@ export default function App() {
     setMeta('name', 'twitter:title', title)
     setMeta('name', 'twitter:description', description)
 
-    // 简化版页面与完整站内容重复，不参与索引
-    if (isLite) {
+    // 简化版页面与完整站内容重复，不参与索引；/square 是 /preview 的实验副本，同样不索引
+    if (isLite || isSquare) {
       setMeta('name', 'robots', 'noindex, nofollow')
     } else {
       document.head.querySelector('meta[name="robots"]')?.remove()
@@ -167,7 +168,7 @@ export default function App() {
         document.head.appendChild(link)
       }
     }
-  }, [locale, path, publicRoute, canonicalPath])
+  }, [locale, path, publicRoute, canonicalPath, isLite, isSquare])
 
   const page =
     path === '/admin' ? (
@@ -191,7 +192,7 @@ export default function App() {
     ) : path.startsWith('/providers/') ? (
       <ProviderProfile providerId={path.split('/')[2] ?? ''} />
     ) : (
-      <Home />
+      <Home square={isSquare} />
     )
 
   // 面包屑只给可被索引的公开子页，首页（/preview）本身不需要
