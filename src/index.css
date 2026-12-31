@@ -9140,16 +9140,16 @@ html[data-coming-soon='true'] .hero {
   inset: 0;
 }
 
-/* 首屏右下角的品牌视频预览窗（上下两张）：点击后全屏播放原画质带声音版本 */
+/* 首屏右侧的品牌视频预览窗（上下两张）：点击后全屏播放原画质带声音版本 */
 .about-page__hero-videos {
   position: absolute;
   z-index: 2;
-  right: 2%;
-  bottom: 11%;
+  right: 2.4%;
+  bottom: 10%;
   display: flex;
   flex-direction: column;
-  gap: clamp(16px, 2vw, 34px);
-  width: 25.5%;
+  gap: clamp(28px, 3.2vw, 62px);
+  width: 20.4%;
 }
 
 .about-page__hero-video {
